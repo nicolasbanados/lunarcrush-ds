@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "title": "LunarCrush-inspired Design System Guidelines",
+    "purpose": "High-level creative direction to reproduce the dark, data-forward LunarCrush look seen in the provided screenshots. Use this as instruction for AI/design tools to generate consistent UI.",
+    "version": "0.1",
+    "tone": "Dark, confident, data-rich, slightly futuristic with crisp typography and neon accents."
+  },
+  "principles": [
+    "Elevate data: foreground charts, tables, and metrics with clear hierarchy and contrast.",
+    "Stay dark and breathable: deep navy canvas with layered panels; maintain generous spacing and soft rounding.",
+    "Use luminous accents sparingly: electric blue and mint/teal for interaction and highlights; let neutrals do most of the work.",
+    "Precision typography: bold, modern sans for primary headlines; elegant serif for secondary hero lines; calm neutral body text.",
+    "Soft depth, low noise: subtle inner glows, gradients, and halftone/dotted textures; avoid harsh shadows.",
+    "Consistency through grids: align to an 8px grid, with defined vertical rhythm and component spacing."
+  ],
+  "foundations": {
+    "colors": {
+      "background": {
+        "canvas": "#0B1424",
+        "panel": "#0F1B2E",
+        "panelMuted": "#132236",
+        "panelElevated": "#152840"
+      },
+      "text": {
+        "primary": "#E8EDF5",
+        "secondary": "#9DA7BC",
+        "tertiary": "#6F7C94",
+        "inverse": "#0B1424",
+        "mutedOnDark": "#7E8AA3"
+      },
+      "accent": {
+        "blue": "#3C7CFF",
+        "blueBright": "#5A8CFF",
+        "purpleCta": "#6A4BFF",
+        "mint": "#35D389",
+        "teal": "#18B089"
+      },
+      "status": {
+        "positive": "#3AD171",
+        "negative": "#F06464",
+        "warning": "#F4C060",
+        "info": "#3C7CFF"
+      },
+      "borders": {
+        "subtle": "rgba(255,255,255,0.06)",
+        "strong": "rgba(255,255,255,0.12)",
+        "accent": "rgba(88,149,255,0.45)"
+      },
+      "overlays": {
+        "dotMatrix": "rgba(255,255,255,0.04)",
+        "panelGradient": "linear-gradient(180deg, rgba(19,34,54,0.85) 0%, rgba(11,20,36,0.95) 100%)",
+        "heroTexture": "radial-gradient(ellipse at center, rgba(74,140,255,0.08) 0%, rgba(11,20,36,0.9) 60%)"
+      }
+    },
+    "typography": {
+      "sans": {
+        "family": ["Inter", "Space Grotesk", "Helvetica Neue", "Arial", "sans-serif"],
+        "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 }
+      },
+      "serifDisplay": {
+        "family": ["'Playfair Display'", "'Cormorant Garamond'", "serif"],
+        "weights": { "regular": 400, "medium": 500 }
+      },
+      "scale": {
+        "hero": 56,
+        "heroSerif": 48,
+        "h1": 40,
+        "h2": 32,
+        "h3": 24,
+        "h4": 20,
+        "bodyL": 18,
+        "body": 16,
+        "bodyS": 14,
+        "caption": 12
+      },
+      "tracking": {
+        "tight": -0.01,
+        "normal": 0,
+        "wide": 0.02
+      },
+      "lineHeights": {
+        "display": 1.05,
+        "heading": 1.1,
+        "body": 1.5,
+        "dense": 1.35
+      }
+    },
+    "radii": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "pill": 999
+    },
+    "shadows": {
+      "panel": "0px 16px 40px rgba(0,0,0,0.35)",
+      "glowBlue": "0 0 0 1px rgba(60,124,255,0.2), 0 10px 30px rgba(60,124,255,0.25)",
+      "glowMint": "0 0 0 1px rgba(53,211,137,0.2), 0 10px 30px rgba(53,211,137,0.2)"
+    },
+    "spacing": {
+      "unit": 4,
+      "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+    },
+    "layout": {
+      "grid": {
+        "columnsDesktop": 12,
+        "gutter": 24,
+        "maxWidth": 1320,
+        "contentWidth": 1200
+      },
+      "sections": {
+        "verticalRhythm": 80,
+        "panelGap": 24,
+        "cardGap": 16
+      }
+    },
+    "motion": {
+      "durations": { "fast": 120, "normal": 200, "slow": 320 },
+      "easing": { "standard": "cubic-bezier(0.4, 0.0, 0.2, 1)", "emphasized": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      "hoverScale": 1.02,
+      "focusRing": "0 0 0 2px rgba(88,149,255,0.65)"
+    }
+  },
+  "patterns": {
+    "background": "Use layered navy gradients with a subtle dotted matrix texture; keep dots tiny and evenly spaced to create the signature radar feel.",
+    "hero": "Two-line hero: bold sans headline followed by elegant serif secondary line; large, center-aligned input beneath; dotted texture behind with soft gradient glow.",
+    "cards": "Elevated panels with soft radius (12-16px), thin subtle borders, and gentle inset highlights at the top edge. Keep padding roomy (24-32px).",
+    "chips": "Pill shapes, semi-transparent on dark, thin border using subtle border color; active state uses accent blue fill and light glow.",
+    "dataDensity": "Allow dense tables but maintain breathing room via consistent row padding (16-20px), zebra subtlety through transparent overlays.",
+    "charts": "Use dotted or pixelated lines with glow. Prefer blue vs green dual-series; tooltips and axis labels in light neutrals with translucent backgrounds.",
+    "iconography": "Minimal line icons in light strokes; accent color for active states; keep strokes 1.5-2px.",
+    "shapes": "Rounded rectangles, soft corners; avoid sharp edges. Keep dividers translucent."
+  },
+  "components": {
+    "appShell": {
+      "background": "@colors.background.canvas",
+      "navHeight": 72,
+      "navStyle": "Top bar with left logo, center tabs/sections, right search/user; dark fill with faint border and subtle shadow."
+    },
+    "topNav": {
+      "textStyle": "sans, medium 16px, color text.secondary",
+      "active": { "color": "@colors.accent.blue", "underline": true },
+      "badge": { "fill": "@colors.accent.purpleCta", "radius": "@radii.pill", "text": "12px bold inverse" }
+    },
+    "tabs": {
+      "style": "Underline tabs with animated accent line; inactive text secondary, active accent blue.",
+      "paddingY": 10,
+      "gap": 20
+    },
+    "heroSearch": {
+      "container": { "paddingY": 96, "alignment": "center" },
+      "input": {
+        "height": 64,
+        "radius": 12,
+        "bg": "#0F1B2E",
+        "border": "1px solid rgba(255,255,255,0.08)",
+        "text": { "size": 18, "color": "@colors.text.primary" },
+        "iconColor": "@colors.accent.blue"
+      }
+    },
+    "ctaButton": {
+      "primary": {
+        "fill": "@colors.accent.blue",
+        "textColor": "#0B1424",
+        "radius": "@radii.pill",
+        "paddingX": 18,
+        "height": 36,
+        "shadow": "@shadows.glowBlue"
+      },
+      "secondary": {
+        "fill": "transparent",
+        "border": "1px solid rgba(255,255,255,0.12)",
+        "textColor": "@colors.text.primary",
+        "radius": "@radii.pill"
+      }
+    },
+    "filterChips": {
+      "default": { "bg": "rgba(255,255,255,0.04)", "border": "@colors.borders.subtle", "text": "@colors.text.secondary", "paddingX": 12, "height": 32 },
+      "active": { "bg": "rgba(60,124,255,0.18)", "border": "@colors.borders.accent", "text": "@colors.accent.blue" }
+    },
+    "statCard": {
+      "bg": "@colors.background.panel",
+      "border": "@colors.borders.subtle",
+      "radius": "@radii.md",
+      "padding": 24,
+      "titleStyle": "sans semibold 16px, color text.primary",
+      "bodyStyle": "sans regular 14px, color text.secondary",
+      "badge": { "bg": "rgba(53,211,137,0.18)", "text": "@colors.accent.mint" }
+    },
+    "infoListItem": {
+      "layout": "Horizontal; left icon glyph, right title + body; spacing 12; align center.",
+      "bg": "transparent",
+      "hover": "slight panel tint"
+    },
+    "table": {
+      "header": {
+        "bg": "transparent",
+        "text": "@colors.text.secondary",
+        "size": 12,
+        "letterSpacing": "0.02em",
+        "uppercase": false
+      },
+      "row": {
+        "height": 60,
+        "paddingX": 16,
+        "border": "1px solid rgba(255,255,255,0.03)",
+        "hoverBg": "rgba(255,255,255,0.02)"
+      },
+      "columns": {
+        "name": { "textStyle": "sans semibold 16px", "iconLeading": true },
+        "price": { "textStyle": "mono 15px", "color": "@colors.text.primary" },
+        "delta": { "textStyle": "mono 14px", "positive": "@colors.status.positive", "negative": "@colors.status.negative" },
+        "marketCap": { "textStyle": "mono 14px", "color": "@colors.text.secondary" }
+      },
+      "chips": { "buy": { "bg": "rgba(60,124,255,0.16)", "text": "@colors.accent.blue", "radius": "@radii.pill" } }
+    },
+    "cardGrid": {
+      "gap": 16,
+      "columns": { "desktop": 3, "tablet": 2, "mobile": 1 },
+      "card": "Use statCard styling; ensure consistent heights; add top ribbon or badge when needed."
+    },
+    "feed": {
+      "title": "Section header with small timestamp chip.",
+      "items": { "bg": "@colors.background.panelMuted", "radius": "@radii.md", "padding": 20, "border": "@colors.borders.subtle" }
+    },
+    "chart": {
+      "bg": "transparent over panel",
+      "gridLines": "rgba(255,255,255,0.05)",
+      "series": [
+        { "name": "primary", "color": "@colors.accent.green", "style": "dotted", "glow": true },
+        { "name": "secondary", "color": "@colors.accent.blue", "style": "dotted", "glow": true }
+      ],
+      "tooltips": { "bg": "#0F1B2E", "border": "@colors.borders.strong", "text": "@colors.text.primary", "radius": "@radii.sm" }
+    },
+    "badge": {
+      "neutral": { "bg": "rgba(255,255,255,0.06)", "text": "@colors.text.secondary", "radius": "@radii.pill", "paddingX": 8, "height": 22 },
+      "success": { "bg": "rgba(53,211,137,0.18)", "text": "@colors.accent.mint" },
+      "info": { "bg": "rgba(60,124,255,0.18)", "text": "@colors.accent.blue" }
+    },
+    "dropdown": {
+      "bg": "@colors.background.panel",
+      "border": "@colors.borders.subtle",
+      "radius": "@radii.md",
+      "item": { "padding": 12, "hover": "rgba(255,255,255,0.03)" }
+    },
+    "alertChip": {
+      "layout": "Small inline chip with icon and label; use accent blue or mint depending on context."
+    }
+  },
+  "contentTone": {
+    "headlines": "Confident, concise, data-forward.",
+    "body": "Clear, informative, with light optimism. Avoid fluff.",
+    "labels": "Short and functional; prefer title case for navigation and sentence case for supporting copy."
+  }
+}
