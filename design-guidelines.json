@@ -1,255 +1,201 @@
 {
   "meta": {
-    "title": "LunarCrush-inspired Design System Guidelines",
-    "purpose": "High-level creative direction to reproduce the dark, data-forward LunarCrush look seen in the provided screenshots. Use this as instruction for AI/design tools to generate consistent UI.",
-    "version": "0.1",
-    "tone": "Dark, confident, data-rich, slightly futuristic with crisp typography and neon accents."
+    "title": "LunarCrush Design System Guidelines",
+    "purpose": "Authoritative design tokens and patterns for the LunarCrush brand, covering both marketing (Framer landing pages) and product (Expo app) visual languages.",
+    "version": "0.2.0",
+    "sources": {
+      "marketing": "Framer landing pages (home, pricing, enterprise) + landingPages/home/index.html",
+      "product": "lunarcrush-app/utils/Theme.js + lunarcrush-app/utils/Styles.js"
+    },
+    "tone": "Dark, confident, data-rich. Purple-accented marketing; teal-accented product."
   },
   "principles": [
-    "Elevate data: foreground charts, tables, and metrics with clear hierarchy and contrast.",
-    "Stay dark and breathable: deep navy canvas with layered panels; maintain generous spacing and soft rounding.",
-    "Use luminous accents sparingly: electric blue and mint/teal for interaction and highlights; let neutrals do most of the work.",
-    "Precision typography: bold, modern sans for primary headlines; elegant serif for secondary hero lines; calm neutral body text.",
-    "Soft depth, low noise: subtle inner glows, gradients, and halftone/dotted textures; avoid harsh shadows.",
-    "Consistency through grids: align to an 8px grid, with defined vertical rhythm and component spacing."
+    "Two visual languages, one brand: marketing uses purple accents + Figtree/Butler fonts; product uses teal accents + Fakt/Space Grotesk.",
+    "Dark and breathable: deep navy (marketing) or near-black (product) canvas with generous spacing.",
+    "Use luminous accents sparingly: purple and cyan for marketing CTAs; teal and purple for product interactions.",
+    "Precision typography: Figtree semibold + Butler serif for marketing headlines; Fakt for product body.",
+    "Soft depth: purple glow on marketing CTAs; subtle borders and minimal shadows.",
+    "Data-forward hierarchy: foreground metrics, charts, and tables with clear contrast."
   ],
   "foundations": {
     "colors": {
-      "background": {
-        "canvas": "#0B1424",
-        "panel": "#0F1B2E",
-        "panelMuted": "#132236",
-        "panelElevated": "#152840"
+      "brand": {
+        "purple": "#6E3CF5",
+        "purpleHover": "#936DF8",
+        "purpleLight": "#B8A5E8",
+        "cyan": "#6EC6F8",
+        "green": "#22C55E",
+        "amber": "#F59E0B",
+        "teal": "#13F3C9",
+        "white": "#FFFFFF",
+        "black": "#000000"
       },
-      "text": {
-        "primary": "#E8EDF5",
-        "secondary": "#9DA7BC",
-        "tertiary": "#6F7C94",
-        "inverse": "#0B1424",
-        "mutedOnDark": "#7E8AA3"
+      "marketing": {
+        "canvas": "#0F1A2A",
+        "card": "#0E1120",
+        "cardHighlight": "#152338",
+        "footer": "#060912",
+        "surface": "#1A1D2E",
+        "textHeading": "#FFFFFF",
+        "textBody": "#A0A5B8",
+        "textMuted": "#6B7090",
+        "textSubtle": "#4A4E66",
+        "textDim": "#3A3E56",
+        "border": "#1A1D2E",
+        "borderSubtle": "rgba(130,130,130,0.1)",
+        "purpleTint": "#6E3CF512",
+        "cyanTint": "#6EC6F818",
+        "greenTint": "#22C55E18",
+        "amberTint": "#F59E0B12"
       },
-      "accent": {
-        "blue": "#3C7CFF",
-        "blueBright": "#5A8CFF",
-        "purpleCta": "#6A4BFF",
-        "mint": "#35D389",
-        "teal": "#18B089"
-      },
-      "status": {
-        "positive": "#3AD171",
-        "negative": "#F06464",
-        "warning": "#F4C060",
-        "info": "#3C7CFF"
-      },
-      "borders": {
-        "subtle": "rgba(255,255,255,0.06)",
-        "strong": "rgba(255,255,255,0.12)",
-        "accent": "rgba(88,149,255,0.45)"
-      },
-      "overlays": {
-        "dotMatrix": "rgba(255,255,255,0.04)",
-        "panelGradient": "linear-gradient(180deg, rgba(19,34,54,0.85) 0%, rgba(11,20,36,0.95) 100%)",
-        "heroTexture": "radial-gradient(ellipse at center, rgba(74,140,255,0.08) 0%, rgba(11,20,36,0.9) 60%)"
+      "product": {
+        "canvas": "#0A0D0D",
+        "card": "#0A0D0DD9",
+        "cardLight": "#0A0D0D66",
+        "gray50": "#F5FAFA",
+        "gray100": "#E1E5E6",
+        "gray200": "#C2CBCC",
+        "gray300": "#A4B1B3",
+        "gray400": "#859799",
+        "gray500": "#677D80",
+        "gray600": "#4D5E60",
+        "gray700": "#343F40",
+        "gray800": "#1A1F20",
+        "gray900": "#0A0D0D",
+        "textBody": "#F5FAFA",
+        "primary": "#13F3C9",
+        "secondary": "#8267E3",
+        "border": "#2D3131",
+        "borderSecondary": "#60538F",
+        "borderOutline": "#F5FAFA26",
+        "success": "#21F79E",
+        "error": "#F50057",
+        "warning": "#FFD23F",
+        "changeGreen": "#00B892",
+        "changeRed": "#F6506C",
+        "promptPrimary": "#6E3CF5",
+        "promptBg": "#0F1A2A",
+        "promptCard": "#152338",
+        "promptBorder": "#182A44"
       }
     },
     "typography": {
-      "sans": {
-        "family": ["Inter", "Space Grotesk", "Helvetica Neue", "Arial", "sans-serif"],
-        "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 }
+      "marketing": {
+        "primaryFont": "Figtree",
+        "primaryWeights": [400, 500, 600, 700],
+        "displayFont": "Butler",
+        "displayWeights": [300, 500],
+        "scale": {
+          "hero": { "fontSize": 72, "lineHeight": 1.1, "letterSpacing": -1 },
+          "display": { "fontSize": 56, "lineHeight": 1.15, "letterSpacing": -0.5 },
+          "h1": { "fontSize": 48, "lineHeight": 1.2, "letterSpacing": -0.5 },
+          "h2": { "fontSize": 24, "lineHeight": 1.3, "letterSpacing": -0.25 },
+          "h3": { "fontSize": 20, "lineHeight": 1.35 },
+          "h4": { "fontSize": 18, "lineHeight": 1.4 },
+          "bodyLarge": { "fontSize": 17, "lineHeight": 1.6 },
+          "body": { "fontSize": 14, "lineHeight": 1.6 },
+          "small": { "fontSize": 13, "lineHeight": 1.5 },
+          "caption": { "fontSize": 12, "lineHeight": 1.5, "letterSpacing": 0.5 },
+          "metric": { "fontSize": 36, "lineHeight": 1.2, "letterSpacing": -0.5 }
+        }
       },
-      "serifDisplay": {
-        "family": ["'Playfair Display'", "'Cormorant Garamond'", "serif"],
-        "weights": { "regular": 400, "medium": 500 }
-      },
-      "scale": {
-        "hero": 56,
-        "heroSerif": 48,
-        "h1": 40,
-        "h2": 32,
-        "h3": 24,
-        "h4": 20,
-        "bodyL": 18,
-        "body": 16,
-        "bodyS": 14,
-        "caption": 12
-      },
-      "tracking": {
-        "tight": -0.01,
-        "normal": 0,
-        "wide": 0.02
-      },
-      "lineHeights": {
-        "display": 1.05,
-        "heading": 1.1,
-        "body": 1.5,
-        "dense": 1.35
+      "product": {
+        "bodyFont": "faktnormal",
+        "boldFont": "faktsemibold",
+        "numberFont": "spacegrotesk",
+        "scale": {
+          "heading1": { "fontSize": 34, "fontWeight": 400, "letterSpacing": -1 },
+          "heading2": { "fontSize": 32, "fontWeight": 400, "letterSpacing": -0.5 },
+          "heading3": { "fontSize": 28, "fontWeight": 400, "letterSpacing": -0.5 },
+          "heading4": { "fontSize": 24, "fontWeight": 400, "letterSpacing": -0.5 },
+          "heading5": { "fontSize": 20, "fontWeight": 600, "letterSpacing": -0.5 },
+          "heading6": { "fontSize": 16, "fontWeight": 600, "letterSpacing": -0.25 },
+          "heading7": { "fontSize": 14, "fontWeight": 600, "letterSpacing": -0.25 },
+          "title": { "fontSize": 22, "fontWeight": 600, "letterSpacing": -0.5 },
+          "bodyIntro": { "fontSize": 20, "fontWeight": 400, "letterSpacing": -0.5 },
+          "medium": { "fontSize": 16, "fontWeight": 400, "letterSpacing": -0.25 },
+          "caption": { "fontSize": 15, "fontWeight": 400, "letterSpacing": -0.25 },
+          "small": { "fontSize": 14, "fontWeight": 400, "letterSpacing": -0.25 },
+          "xsmall": { "fontSize": 12, "fontWeight": 400, "letterSpacing": -0.25 }
+        }
       }
     },
     "radii": {
-      "xs": 4,
       "sm": 8,
-      "md": 12,
-      "lg": 16,
-      "pill": 999
+      "md": 10,
+      "lg": 12,
+      "xl": 16,
+      "full": 9999
     },
     "shadows": {
-      "panel": "0px 16px 40px rgba(0,0,0,0.35)",
-      "glowBlue": "0 0 0 1px rgba(60,124,255,0.2), 0 10px 30px rgba(60,124,255,0.25)",
-      "glowMint": "0 0 0 1px rgba(53,211,137,0.2), 0 10px 30px rgba(53,211,137,0.2)"
+      "purpleGlow": "0 0 40px rgba(147,109,248,0.27)",
+      "purpleGlowLg": "0 0 48px rgba(147,109,248,0.25)",
+      "purpleDot": "0 0 8px rgba(147,109,248,0.53)",
+      "card": "0 16px 40px rgba(0,0,0,0.35)",
+      "dropdown": "0 25px 50px rgba(0,0,0,0.5)"
     },
     "spacing": {
-      "unit": 4,
-      "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+      "marketing": {
+        "values": [10, 14, 20, 24, 40, 60, 80, 120],
+        "sectionPadding": 96,
+        "sectionGap": 56,
+        "cardGap": 20
+      },
+      "product": {
+        "unit": 8,
+        "note": "All spacing in multiples of 8px: 8, 16, 24, 32, 40, 48, 64"
+      }
     },
     "layout": {
-      "grid": {
-        "columnsDesktop": 12,
-        "gutter": 24,
-        "maxWidth": 1320,
-        "contentWidth": 1200
+      "marketing": {
+        "maxWidth": 1280,
+        "breakpoints": { "sm": 810, "md": 1200, "lg": 1680 },
+        "horizontalPadding": "px-20 to px-28 depending on section"
       },
-      "sections": {
-        "verticalRhythm": 80,
-        "panelGap": 24,
-        "cardGap": 16
+      "product": {
+        "maxWidth": 1440,
+        "breakpoints": { "sm": 640, "md": 768, "lg": 1024, "xl": 1280 },
+        "headerHeight": 48,
+        "headerHeightDesktop": 72,
+        "bottomMenuHeight": 60,
+        "spacingUnit": 8
       }
     },
     "motion": {
       "durations": { "fast": 120, "normal": 200, "slow": 320 },
-      "easing": { "standard": "cubic-bezier(0.4, 0.0, 0.2, 1)", "emphasized": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-      "hoverScale": 1.02,
-      "focusRing": "0 0 0 2px rgba(88,149,255,0.65)"
+      "easings": {
+        "standard": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+        "emphasized": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      }
     }
   },
   "patterns": {
-    "background": "Use layered navy gradients with a subtle dotted matrix texture; keep dots tiny and evenly spaced to create the signature radar feel.",
-    "hero": "Two-line hero: bold sans headline followed by elegant serif secondary line; large, center-aligned input beneath; dotted texture behind with soft gradient glow.",
-    "cards": "Elevated panels with soft radius (12-16px), thin subtle borders, and gentle inset highlights at the top edge. Keep padding roomy (24-32px).",
-    "chips": "Pill shapes, semi-transparent on dark, thin border using subtle border color; active state uses accent blue fill and light glow.",
-    "dataDensity": "Allow dense tables but maintain breathing room via consistent row padding (16-20px), zebra subtlety through transparent overlays.",
-    "charts": "Use dotted or pixelated lines with glow. Prefer blue vs green dual-series; tooltips and axis labels in light neutrals with translucent backgrounds.",
-    "iconography": "Minimal line icons in light strokes; accent color for active states; keep strokes 1.5-2px.",
-    "shapes": "Rounded rectangles, soft corners; avoid sharp edges. Keep dividers translucent."
-  },
-  "components": {
-    "appShell": {
-      "background": "@colors.background.canvas",
-      "navHeight": 72,
-      "navStyle": "Top bar with left logo, center tabs/sections, right search/user; dark fill with faint border and subtle shadow."
-    },
-    "topNav": {
-      "textStyle": "sans, medium 16px, color text.secondary",
-      "active": { "color": "@colors.accent.blue", "underline": true },
-      "badge": { "fill": "@colors.accent.purpleCta", "radius": "@radii.pill", "text": "12px bold inverse" }
-    },
-    "tabs": {
-      "style": "Underline tabs with animated accent line; inactive text secondary, active accent blue.",
-      "paddingY": 10,
-      "gap": 20
-    },
-    "heroSearch": {
-      "container": { "paddingY": 96, "alignment": "center" },
-      "input": {
-        "height": 64,
-        "radius": 12,
-        "bg": "#0F1B2E",
-        "border": "1px solid rgba(255,255,255,0.08)",
-        "text": { "size": 18, "color": "@colors.text.primary" },
-        "iconColor": "@colors.accent.blue"
-      }
-    },
-    "ctaButton": {
-      "primary": {
-        "fill": "@colors.accent.blue",
-        "textColor": "#0B1424",
-        "radius": "@radii.pill",
-        "paddingX": 18,
-        "height": 36,
-        "shadow": "@shadows.glowBlue"
+    "marketing": {
+      "hero": "Two-line headline: line 1 in Figtree semibold 72px white, line 2 in Butler 72px gradient-text (purple→cyan). Pill badge above with glow dot. Description in textMuted 18px. Two CTA buttons: primary purple with glow + secondary outline. Trusted-by logos below.",
+      "sectionBadge": "Pill with tinted background (purpleTint, cyanTint, etc.), small icon + uppercase label in accent color, font-semibold 12px.",
+      "sectionHeading": "Butler 48px white, center-aligned, tracking-tight, followed by textMuted 17px description.",
+      "cards": "bg-card, 1px border border-border, rounded-2xl (16px), p-8, flex-col gap-5. Icon box 48px with tinted bg. Hover: border changes to accent/30.",
+      "buttons": {
+        "primary": "bg-purple text-white font-semibold px-9 py-4 rounded-[10px] glow-btn (box-shadow: 0 0 40px rgba(147,109,248,0.27))",
+        "secondary": "border border-surface text-light font-medium px-9 py-4 rounded-[10px]",
+        "small": "bg-purple text-white font-semibold text-sm px-6 py-3 rounded-lg"
       },
-      "secondary": {
-        "fill": "transparent",
-        "border": "1px solid rgba(255,255,255,0.12)",
-        "textColor": "@colors.text.primary",
-        "radius": "@radii.pill"
-      }
+      "gradientText": "background: linear-gradient(90deg, #6E3CF5, #6EC6F8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;",
+      "checklist": "Check icon (w-4 h-4 in accent color) + text-light 13px label, gap-2.5, flex items-center.",
+      "footer": "bg-page px-28 pt-16 pb-12. Logo + description left, 4 link columns right. Links in textMuted 13px, column headers in text-light 13px font-semibold. Copyright row at bottom."
     },
-    "filterChips": {
-      "default": { "bg": "rgba(255,255,255,0.04)", "border": "@colors.borders.subtle", "text": "@colors.text.secondary", "paddingX": 12, "height": 32 },
-      "active": { "bg": "rgba(60,124,255,0.18)", "border": "@colors.borders.accent", "text": "@colors.accent.blue" }
-    },
-    "statCard": {
-      "bg": "@colors.background.panel",
-      "border": "@colors.borders.subtle",
-      "radius": "@radii.md",
-      "padding": 24,
-      "titleStyle": "sans semibold 16px, color text.primary",
-      "bodyStyle": "sans regular 14px, color text.secondary",
-      "badge": { "bg": "rgba(53,211,137,0.18)", "text": "@colors.accent.mint" }
-    },
-    "infoListItem": {
-      "layout": "Horizontal; left icon glyph, right title + body; spacing 12; align center.",
-      "bg": "transparent",
-      "hover": "slight panel tint"
-    },
-    "table": {
-      "header": {
-        "bg": "transparent",
-        "text": "@colors.text.secondary",
-        "size": 12,
-        "letterSpacing": "0.02em",
-        "uppercase": false
-      },
-      "row": {
-        "height": 60,
-        "paddingX": 16,
-        "border": "1px solid rgba(255,255,255,0.03)",
-        "hoverBg": "rgba(255,255,255,0.02)"
-      },
-      "columns": {
-        "name": { "textStyle": "sans semibold 16px", "iconLeading": true },
-        "price": { "textStyle": "mono 15px", "color": "@colors.text.primary" },
-        "delta": { "textStyle": "mono 14px", "positive": "@colors.status.positive", "negative": "@colors.status.negative" },
-        "marketCap": { "textStyle": "mono 14px", "color": "@colors.text.secondary" }
-      },
-      "chips": { "buy": { "bg": "rgba(60,124,255,0.16)", "text": "@colors.accent.blue", "radius": "@radii.pill" } }
-    },
-    "cardGrid": {
-      "gap": 16,
-      "columns": { "desktop": 3, "tablet": 2, "mobile": 1 },
-      "card": "Use statCard styling; ensure consistent heights; add top ribbon or badge when needed."
-    },
-    "feed": {
-      "title": "Section header with small timestamp chip.",
-      "items": { "bg": "@colors.background.panelMuted", "radius": "@radii.md", "padding": 20, "border": "@colors.borders.subtle" }
-    },
-    "chart": {
-      "bg": "transparent over panel",
-      "gridLines": "rgba(255,255,255,0.05)",
-      "series": [
-        { "name": "primary", "color": "@colors.accent.green", "style": "dotted", "glow": true },
-        { "name": "secondary", "color": "@colors.accent.blue", "style": "dotted", "glow": true }
-      ],
-      "tooltips": { "bg": "#0F1B2E", "border": "@colors.borders.strong", "text": "@colors.text.primary", "radius": "@radii.sm" }
-    },
-    "badge": {
-      "neutral": { "bg": "rgba(255,255,255,0.06)", "text": "@colors.text.secondary", "radius": "@radii.pill", "paddingX": 8, "height": 22 },
-      "success": { "bg": "rgba(53,211,137,0.18)", "text": "@colors.accent.mint" },
-      "info": { "bg": "rgba(60,124,255,0.18)", "text": "@colors.accent.blue" }
-    },
-    "dropdown": {
-      "bg": "@colors.background.panel",
-      "border": "@colors.borders.subtle",
-      "radius": "@radii.md",
-      "item": { "padding": 12, "hover": "rgba(255,255,255,0.03)" }
-    },
-    "alertChip": {
-      "layout": "Small inline chip with icon and label; use accent blue or mint depending on context."
+    "product": {
+      "background": "Use gray900 (#0A0D0D) as canvas, cards with 85% opacity variant.",
+      "navigation": "Dark header 48px mobile / 72px desktop, border-bottom #2D3131.",
+      "text": "Fakt Normal for body, Fakt Semibold for bold, Space Grotesk for numbers. All text defaults to gray50 (#F5FAFA).",
+      "spacing": "8px grid. Common gaps: 8, 16, 24, 32. Padding: 16-24.",
+      "accents": "Primary teal (#13F3C9) for highlights/actions. Secondary purple (#8267E3) for supporting elements.",
+      "promptUI": "Uses marketing colors: prompt_primary (#6E3CF5), prompt_bg (#0F1A2A), prompt_card (#152338), prompt_border (#182A44). This is where marketing and product DNA overlap."
     }
   },
   "contentTone": {
-    "headlines": "Confident, concise, data-forward.",
-    "body": "Clear, informative, with light optimism. Avoid fluff.",
-    "labels": "Short and functional; prefer title case for navigation and sentence case for supporting copy."
+    "headlines": "Confident, concise, data-forward. Use Butler serif for emotional impact.",
+    "body": "Clear, informative, with light optimism. Figtree for readability.",
+    "labels": "Short and functional. Uppercase tracking-wide for badge labels. Sentence case for descriptions."
   }
 }

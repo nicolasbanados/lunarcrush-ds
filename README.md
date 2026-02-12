@@ -1,27 +1,61 @@
-# LunarCrush-Inspired Design Guidelines
+# @lunarcrush/ds
 
-Design-direction JSON to replicate the dark, data-forward LunarCrush aesthetic across apps and AI tooling.
+LunarCrush Design System — tokens, primitives, and components for marketing landing pages and the product app.
 
-## What’s Inside
-- `design-guidelines.json`: creative-direction source of truth (principles, palette, typography, layout, motion, component patterns).
-- Covers hero, cards, chips, tables, charts, buttons, nav, feed, badges, and tone guidance.
+## Two Visual Languages, One Brand
 
-## How to Use
-- Point your design/AI tooling to `design-guidelines.json` as the style contract.
-- Map keys directly into tokens (colors, radii, spacing, typography) and component defaults.
-- Keep an 8px grid, generous breathing room, soft corners, and dotted/textured dark backgrounds.
-- Use accent blue and mint sparingly for actions/highlights; neutrals do most of the work.
+| | Marketing | Product |
+|---|---|---|
+| **Canvas** | `#0F1A2A` (navy) | `#0A0D0D` (near-black) |
+| **Primary accent** | `#6E3CF5` (purple) | `#13F3C9` (teal) |
+| **Fonts** | Figtree + Butler | Fakt + Space Grotesk |
+| **Spacing** | Organic (10–120px) | 8px grid |
+| **Status** | Ready | Placeholder |
 
-## Quick Reference
-- Palette: deep navy canvas (`#0B1424`), layered panels (`#0F1B2E`+), light text (`#E8EDF5`), accents blue (`#3C7CFF`) and mint (`#35D389`), soft borders (`rgba(255,255,255,0.06)`).
-- Typography: modern sans (Inter/Space Grotesk) for primaries; elegant serif (Playfair/Cormorant) for secondary hero lines; tight display leading.
-- Form/shape: radii 8–16px, pill chips/buttons, translucent dividers; subtle glows over hard shadows.
-- Motion: fast/quiet; emphasize hover glows and clean focus rings.
+Both share brand DNA: purple `#6E3CF5` appears in product as `prompt_primary`, and marketing surfaces (`#0F1A2A`, `#152338`) appear as `prompt_bg` and `prompt_background_card`.
 
-## Suggested Workflow
-- Import JSON → generate tokens → apply to your components (CTA, chips, tables, cards, charts).
-- Start from patterns: hero with two-line headline + search, stat cards with badges, dotted/glow line charts, dense but breathable tables.
-- Validate screens against principles: data-first hierarchy, dark breathable canvas, luminous accents used sparingly.
+## Install
+
+```bash
+npm install @lunarcrush/ds
+```
+
+Peer dependencies: `react`, `react-native`, `react-native-web` (optional for web-only use).
+
+## Usage
+
+```tsx
+// Import tokens (no React needed)
+import { brand, marketing, marketingTheme } from '@lunarcrush/ds/tokens';
+
+// Import marketing components
+import { Hero, Section, Button, Card, MarketingPage } from '@lunarcrush/ds/marketing';
+
+// Full page example
+import { HomePage } from '@lunarcrush/ds/marketing';
+```
+
+## Build
+
+```bash
+npm run build       # CJS + ESM + .d.ts via tsup
+npm run typecheck   # TypeScript check
+npm run dev         # Watch mode
+```
+
+## Package Entrypoints
+
+| Import | Contents |
+|--------|----------|
+| `@lunarcrush/ds/tokens` | Pure data tokens (colors, typography, spacing, themes) |
+| `@lunarcrush/ds/marketing` | Marketing components + theme + layouts |
+| `@lunarcrush/ds/product` | Product theme (placeholder) |
+| `@lunarcrush/ds` | Everything |
+
+## For AI/LLM Usage
+
+See `CLAUDE.md` for complete component APIs, token tables, and page composition patterns. This file is designed to give Claude or other LLMs enough context to generate new landing pages using only design system components.
 
 ## License
-Add a license of your choice (MIT recommended) before publishing.
+
+MIT
